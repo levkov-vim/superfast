@@ -7,30 +7,39 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
 # Create temp home directory for isolation
-export TEST_HOME=$(mktemp -d)
+export TEST_HOME
+TEST_HOME=$(mktemp -d)
 export HOME="$TEST_HOME"
 export XDG_CONFIG_HOME="$TEST_HOME/.config"
 export OPENCODE_CONFIG_DIR="$TEST_HOME/.config/opencode"
 
-# Install plugin to test location
-mkdir -p "$HOME/.config/opencode/superfast"
-cp -r "$REPO_ROOT/lib" "$HOME/.config/opencode/superfast/"
-cp -r "$REPO_ROOT/skills" "$HOME/.config/opencode/superfast/"
+# Standard install layout:
+#   $OPENCODE_CONFIG_DIR/superfast/             ← package root
+#   $OPENCODE_CONFIG_DIR/superfast/skills/      ← skills dir (../../skills from plugin)
+#   $OPENCODE_CONFIG_DIR/superfast/.opencode/plugins/superfast.js ← plugin file
+#   $OPENCODE_CONFIG_DIR/plugins/superfast.js   ← symlink OpenCode reads
 
-# Copy plugin directory
-mkdir -p "$HOME/.config/opencode/superfast/.opencode/plugins"
-cp "$REPO_ROOT/.opencode/plugins/superfast.js" "$HOME/.config/opencode/superfast/.opencode/plugins/"
+SUPERFAST_DIR="$OPENCODE_CONFIG_DIR/superfast"
+SUPERFAST_SKILLS_DIR="$SUPERFAST_DIR/skills"
+SUPERFAST_PLUGIN_FILE="$SUPERFAST_DIR/.opencode/plugins/superfast.js"
 
-# Register plugin via symlink
-mkdir -p "$HOME/.config/opencode/plugins"
-ln -sf "$HOME/.config/opencode/superfast/.opencode/plugins/superfast.js" \
-       "$HOME/.config/opencode/plugins/superfast.js"
+# Install skills
+mkdir -p "$SUPERFAST_DIR"
+cp -r "$REPO_ROOT/skills" "$SUPERFAST_DIR/"
+
+# Install plugin
+mkdir -p "$(dirname "$SUPERFAST_PLUGIN_FILE")"
+cp "$REPO_ROOT/.opencode/plugins/superfast.js" "$SUPERFAST_PLUGIN_FILE"
+
+# Register plugin via symlink (what OpenCode actually reads)
+mkdir -p "$OPENCODE_CONFIG_DIR/plugins"
+ln -sf "$SUPERFAST_PLUGIN_FILE" "$OPENCODE_CONFIG_DIR/plugins/superfast.js"
 
 # Create test skills in different locations for testing
 
 # Personal test skill
-mkdir -p "$HOME/.config/opencode/skills/personal-test"
-cat > "$HOME/.config/opencode/skills/personal-test/SKILL.md" <<'EOF'
+mkdir -p "$OPENCODE_CONFIG_DIR/skills/personal-test"
+cat > "$OPENCODE_CONFIG_DIR/skills/personal-test/SKILL.md" <<'EOF'
 ---
 name: personal-test
 description: Test personal skill for verification
@@ -57,9 +66,12 @@ PROJECT_SKILL_MARKER_67890
 EOF
 
 echo "Setup complete: $TEST_HOME"
-echo "Plugin installed to: $HOME/.config/opencode/superfast/.opencode/plugins/superfast.js"
-echo "Plugin registered at: $HOME/.config/opencode/plugins/superfast.js"
-echo "Test project at: $TEST_HOME/test-project"
+echo "OPENCODE_CONFIG_DIR:  $OPENCODE_CONFIG_DIR"
+echo "Superfast dir:      $SUPERFAST_DIR"
+echo "Skills dir:           $SUPERFAST_SKILLS_DIR"
+echo "Plugin file:          $SUPERFAST_PLUGIN_FILE"
+echo "Plugin registered at: $OPENCODE_CONFIG_DIR/plugins/superfast.js"
+echo "Test project at:      $TEST_HOME/test-project"
 
 # Helper function for cleanup (call from tests or trap)
 cleanup_test_env() {
@@ -71,3 +83,6 @@ cleanup_test_env() {
 # Export for use in tests
 export -f cleanup_test_env
 export REPO_ROOT
+export SUPERFAST_DIR
+export SUPERFAST_SKILLS_DIR
+export SUPERFAST_PLUGIN_FILE
