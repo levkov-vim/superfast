@@ -75,20 +75,14 @@ or search for "superfast" in the plugin marketplace.
 
 ### Codex
 
-Tell Codex:
-
-```
-Fetch and follow instructions from https://raw.githubusercontent.com/obra/superfast/refs/heads/main/.codex/INSTALL.md
-```
-
-**Detailed docs:** [docs/README.codex.md](docs/README.codex.md)
+This repo ships a Codex plugin manifest in [`.codex-plugin/`](.codex-plugin/) and a marketplace entry in [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json). Add this repository as a plugin marketplace in Codex, then install `superfast`.
 
 ### OpenCode
 
 Tell OpenCode:
 
 ```
-Fetch and follow instructions from https://raw.githubusercontent.com/obra/superfast/refs/heads/main/.opencode/INSTALL.md
+Fetch and follow instructions from https://raw.githubusercontent.com/FastBuilderAI/superfast/refs/heads/main/.opencode/INSTALL.md
 ```
 
 **Detailed docs:** [docs/README.opencode.md](docs/README.opencode.md)

@@ -1,13 +1,13 @@
 {
   "name": "superfast",
   "description": "Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques",
-  "version": "5.0.6",
+  "version": "7.0.2",
   "author": {
     "name": "Jesse Vincent",
     "email": "jesse@fsck.com"
   },
-  "homepage": "https://github.com/obra/superfast",
-  "repository": "https://github.com/obra/superfast",
+  "homepage": "https://github.com/FastBuilderAI/superfast",
+  "repository": "https://github.com/FastBuilderAI/superfast",
   "license": "MIT",
   "keywords": [
     "skills",

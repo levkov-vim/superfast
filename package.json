@@ -1,6 +1,23 @@
 {
   "name": "superfast",
-  "version": "5.0.6",
+  "version": "7.0.2",
+  "description": "Superfast skills and runtime bootstrap for coding agents",
   "type": "module",
-  "main": ".opencode/plugins/superfast.js"
+  "main": ".opencode/plugins/superfast.js",
+  "keywords": [
+    "pi-package",
+    "skills",
+    "tdd",
+    "debugging",
+    "collaboration",
+    "workflow"
+  ],
+  "pi": {
+    "extensions": [
+      "./.pi/extensions/superfast.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  }
 }
